@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: qa-todo-app
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/qa_todo?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Seoul&allowPublicKeyRetrieval=true
+    username: root
+    password: toor
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.qa.todo.model
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8082
+
+logging:
+  level:
+    com.qa.todo: DEBUG

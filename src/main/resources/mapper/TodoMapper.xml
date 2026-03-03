@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qa.todo.mapper.TodoMapper">
+
+    <insert id="insert" parameterType="Todo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO todos (user_id, title, description, completed, priority, due_date, created_at, updated_at)
+        VALUES (#{userId}, #{title}, #{description}, #{completed}, #{priority}, #{dueDate}, NOW(), NOW())
+    </insert>
+
+    <select id="findById" resultType="Todo">
+        SELECT id, user_id, title, description, completed, priority, due_date, created_at, updated_at
+        FROM todos
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByIdAndUserId" resultType="Todo">
+        SELECT id, user_id, title, description, completed, priority, due_date, created_at, updated_at
+        FROM todos
+        WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+    <select id="findByUserIdOrderByCreatedAtDesc" resultType="Todo">
+        SELECT id, user_id, title, description, completed, priority, due_date, created_at, updated_at
+        FROM todos
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findByUserIdAndCompletedOrderByCreatedAtDesc" resultType="Todo">
+        SELECT id, user_id, title, description, completed, priority, due_date, created_at, updated_at
+        FROM todos
+        WHERE user_id = #{userId} AND completed = #{completed}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findByUserIdAndPriorityOrderByCreatedAtDesc" resultType="Todo">
+        SELECT id, user_id, title, description, completed, priority, due_date, created_at, updated_at
+        FROM todos
+        WHERE user_id = #{userId} AND priority = #{priority}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findByUserIdAndTitleContainingOrderByCreatedAtDesc" resultType="Todo">
+        SELECT id, user_id, title, description, completed, priority, due_date, created_at, updated_at
+        FROM todos
+        WHERE user_id = #{userId} AND title LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY created_at DESC
+    </select>
+
+    <update id="update" parameterType="Todo">
+        UPDATE todos
+        SET title = #{title},
+            description = #{description},
+            completed = #{completed},
+            priority = #{priority},
+            due_date = #{dueDate},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM todos WHERE id = #{id}
+    </delete>
+
+    <select id="existsByIdAndUserId" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM todos
+        WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+</mapper>
